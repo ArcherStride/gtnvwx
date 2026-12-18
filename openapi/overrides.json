@@ -1,0 +1,4 @@
+{
+	"$comment": "Corrections where the live docs disagree with the vendored spec. scripts/generateApi.ts applies these and warns when the spec has caught up, so each entry can be deleted.",
+	"rateLimits": {}
+}

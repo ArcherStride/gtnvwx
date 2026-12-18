@@ -1,0 +1,88 @@
+---
+title: Recipes
+description: Complete programs for common tasks, each in TypeScript and JavaScript.
+---
+
+import { Aside } from "@astrojs/starlight/components";
+import Example from "../../components/Example.astro";
+
+Each recipe is a complete program. Save it, put your key in `.env`, and run it with `node --env-file=.env file.cjs`
+or `npx tsx --env-file=.env file.mts`. Try them on demo first.
+
+## Print a portfolio report
+
+Totals, then every holding with its value, weight and profit, formatted in the account's currency.
+
+<Example name="portfolio-report" />
+
+## Total your dividends for a tax year
+
+Adds up the dividends paid in one UK tax year, in total and per ticker.
+
+<Example name="dividends-total" />
+
+## Place a stop-loss
+
+A stop order sells at market once the price falls to your level, and `GOOD_TILL_CANCEL` keeps it working until it
+fills or you cancel it. This program shows every order type.
+
+<Example name="order-types" />
+
+## Resend an order safely
+
+When an order's outcome is unknown, it may have gone through. `findAfterUnknown()` looks for it before you send it
+again:
+
+<Example name="safe-retry" />
+
+<Aside type="caution">
+	If you place the same order often, two of them can match. The result is then `unclear` rather than a guess; check the
+	app before sending it again.
+</Aside>
+
+## Hear when an order fills
+
+Runs in the background and reports fills and cancellations, including orders placed in the app.
+
+<Example name="watch-orders" />
+
+## Buy at the open
+
+Waits for the market to open, then buys.
+
+<Example name="market-wait" />
+
+## Cancel every working order
+
+Cancels each order in turn and says what happened to it.
+
+<Example name="cancel-pending" />
+
+## A report on a schedule
+
+Runs every 15 minutes, keeps going through a bad moment, and stops cleanly on Ctrl+C. For anything run once a day,
+your system's scheduler (cron, or Task Scheduler on Windows) is simpler than a program that never stops.
+
+<Example name="scheduled-report" />
+
+## Export a year of history as CSV
+
+<Example name="export-csv" />
+
+## Cancel calls, or give one a deadline
+
+<Example name="cancel-a-call" />
+
+## Share the instrument list between processes
+
+The instrument list is about 5 MB. With several processes, keep one copy in Redis rather than one download each:
+
+<Example name="redis-cache" />
+
+## Log to pino
+
+<Example name="logging-pino" />
+
+## Count requests for metrics
+
+<Example name="hooks-metrics" />

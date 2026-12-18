@@ -1,0 +1,32 @@
+---
+// Shows one example from src/examples in TypeScript and JavaScript. The TypeScript file is the only copy: it is
+// type-checked against the library, and the CommonJS JavaScript is generated from it here, so the two never disagree.
+import { Code, TabItem, Tabs } from "@astrojs/starlight/components";
+import { format } from "prettier";
+
+import { PRETTIER, toCommonJs } from "../lib/commonjs";
+
+interface Props {
+	/** The file name in src/examples, without `.ts`. */
+	name: string;
+	/** Shown above the code, such as the file name to save it as. */
+	file?: string;
+}
+
+const sources = import.meta.glob<string>("../examples/*.ts", { query: "?raw", import: "default", eager: true });
+const { name, file = name } = Astro.props;
+const source = sources[`../examples/${name}.ts`];
+if (source === undefined) throw new Error(`There is no example called "${name}" in src/examples.`);
+
+const javascript = await toCommonJs(source);
+const typescript = (await format(source, { ...PRETTIER, parser: "typescript" })).trim();
+---
+
+<Tabs syncKey="language">
+	<TabItem label="TypeScript" icon="seti:typescript">
+		<Code code={typescript} lang="ts" title={`${file}.mts`} />
+	</TabItem>
+	<TabItem label="JavaScript" icon="seti:javascript">
+		<Code code={javascript} lang="js" title={`${file}.cjs`} />
+	</TabItem>
+</Tabs>
